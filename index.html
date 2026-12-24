@@ -162,7 +162,8 @@ textarea.inv{height:240px;font-family:ui-monospace,Menlo,monospace;font-size:.85
 .ct{background:none;border:0;cursor:pointer;color:var(--ink);font:inherit;text-align:center}
 .cimg{display:block;width:140px;height:140px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);position:relative;background:var(--surface)}
 .cimg .art{width:auto;height:100%;max-width:none;position:absolute;left:50%;transform:translateX(-50%)}
-.hrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.hrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none;-ms-overflow-style:none}
+.hrow::-webkit-scrollbar{display:none}
 .hrow .pc{flex:0 0 220px;scroll-snap-align:start}
 .pc{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;position:relative}
 .pimg{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
