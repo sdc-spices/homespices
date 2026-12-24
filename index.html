@@ -303,9 +303,11 @@ const P=[
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
-let S={name:'SDC Spices',wa:'919036269934',pin:'',promo:'Free delivery within 5 km · 100% Home Made · No preservatives',addr:'',stock:{},orders:[]};
+const OWNER_PIN='1708';
+let S={name:'SDC Spices',wa:'919036269934',promo:'Free delivery within 5 km · 100% Home Made · No preservatives',addr:'',stock:{},orders:[]};
 let cart={},sel={},cat='all',owner=false,atab='orders';
 try{const r=localStorage.getItem('shopdata');if(r){S=Object.assign(S,JSON.parse(r))}}catch(e){}
+delete S.pin;
 if(!S.wa)S.wa='919036269934';
 if(S.promo==='Free delivery within 5 km · 100% homemade · No preservatives')S.promo='Free delivery within 5 km · 100% Home Made · No preservatives';
 const save=()=>{try{localStorage.setItem('shopdata',JSON.stringify(S))}catch(e){}};
@@ -408,7 +410,7 @@ function renderAdmin(){
     el.innerHTML='<h2>Stock</h2><div class="note">Enter how many packs are ready. Saving an order lowers the count. Leave a box empty to stop tracking that item.</div><div class="scroll"><table><tr><th>Item</th><th>Packs ready</th></tr>'+P.map(x=>{const s=stockOf(x.id);return `<tr><td>${esc(x.en)}${s!=null&&s<=3?` <span class="tag out">${s===0?'Out':'Low'}</span>`:''}</td><td><input type="number" min="0" data-s="${x.id}" value="${s==null?'':s}" aria-label="Packs ready for ${esc(x.en)}"></td></tr>`}).join('')+'</table></div>';
   }
   if(atab==='settings'){
-    el.innerHTML=`<h2>Settings</h2><label for="sName">Shop name</label><input id="sName" value="${esc(S.name)}"><label for="sPromo">Announcement bar text</label><input id="sPromo" value="${esc(S.promo)}"><label for="sAddr">Shop address (shown in the footer)</label><input id="sAddr" value="${esc(S.addr)}"><label for="sWa">WhatsApp number for orders (with country code, e.g. 919876543210)</label><input id="sWa" inputmode="numeric" value="${esc(S.wa)}"><label for="sPin">Owner PIN (optional, 4 to 8 digits)</label><input id="sPin" type="password" inputmode="numeric" value="${esc(S.pin)}"><div class="row"><button class="btn" id="saveSet">Save settings</button></div><div class="note">Orders, customers, stock and the PIN are saved on this device only. The PIN only hides the dashboard in this browser. It is not strong security.</div>`;
+    el.innerHTML=`<h2>Settings</h2><label for="sName">Shop name</label><input id="sName" value="${esc(S.name)}"><label for="sPromo">Announcement bar text</label><input id="sPromo" value="${esc(S.promo)}"><label for="sAddr">Shop address (shown in the footer)</label><input id="sAddr" value="${esc(S.addr)}"><label for="sWa">WhatsApp number for orders (with country code, e.g. 919876543210)</label><input id="sWa" inputmode="numeric" value="${esc(S.wa)}"><div class="row"><button class="btn" id="saveSet">Save settings</button></div><div class="note">Orders, customers and stock are saved on this device only. The owner PIN is fixed in the app and is not configured per browser. This client-side PIN only hides the dashboard; it is not strong security.</div>`;
   }
 }
 function showInvoice(o){
@@ -450,13 +452,13 @@ $('#cartLines').addEventListener('click',e=>{const b=e.target.closest('button');
 $('#sendWa').onclick=()=>{if(!guard(true))return;const o=buildOrder();openWa(S.wa,`Hello ${S.name}, I’d like to place an order:\n\n${orderText(o)}`);toast('WhatsApp opened. Press send there to place your order.')};
 $('#saveOrder').onclick=()=>{if(!guard(false))return;const o=buildOrder();o.items.forEach(l=>{if(S.stock[l.pid]!=null)S.stock[l.pid]=Math.max(0,S.stock[l.pid]-l.qty)});S.orders.unshift(o);save();$('#cart').close();clearCart();['#cName','#cPhone','#cAddr'].forEach(s=>$(s).value='');toast('Order saved')};
 $('#chatBtn').onclick=()=>openWa(S.wa,`Hello ${S.name}, I’d like to know more about your products.`);
-$('#ownerBtn').onclick=()=>{if(S.pin){$('#pinIn').value='';$('#pinErr').classList.add('hidden');$('#pinDlg').showModal();$('#pinIn').focus()}else setOwner(true)};
-$('#pinOk').onclick=()=>{if($('#pinIn').value===S.pin){$('#pinDlg').close();setOwner(true)}else $('#pinErr').classList.remove('hidden')};
+$('#ownerBtn').onclick=()=>{$('#pinIn').value='';$('#pinErr').classList.add('hidden');$('#pinDlg').showModal();$('#pinIn').focus()};
+$('#pinOk').onclick=()=>{if($('#pinIn').value===OWNER_PIN){$('#pinDlg').close();setOwner(true)}else $('#pinErr').classList.remove('hidden')};
 $('#pinCancel').onclick=()=>$('#pinDlg').close();
 $('#exitOwner').onclick=()=>{setOwner(false);renderStore()};
 $('#anav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;atab=b.dataset.t;renderAdmin()});
 $('#adminBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='saveSet'){S.name=$('#sName').value.trim()||'SDC Spices';S.promo=$('#sPromo').value.trim();S.addr=$('#sAddr').value.trim();S.wa=$('#sWa').value.replace(/\D/g,'')||'919036269934';S.pin=$('#sPin').value.replace(/\D/g,'');save();applyName();toast('Settings saved');return}
+  if(b.id==='saveSet'){S.name=$('#sName').value.trim()||'SDC Spices';S.promo=$('#sPromo').value.trim();S.addr=$('#sAddr').value.trim();S.wa=$('#sWa').value.replace(/\D/g,'')||'919036269934';save();applyName();toast('Settings saved');return}
   const o=S.orders.find(x=>x.id==b.dataset.id);if(!o)return;
   if(b.dataset.a==='status'){o.status=o.status==='New'?'Packed':o.status==='Packed'?'Delivered':'New'}
   if(b.dataset.a==='paid')o.paid=!o.paid;
