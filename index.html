@@ -229,7 +229,7 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
     <button class="lnk" data-col="rs" data-av="all">Rasam and Sambar</button>
     <button class="lnk" data-col="all" data-av="req">Made on request</button></div>
   <div><h4>Delivery</h4><p>Free delivery within 5 km.</p><p>Above 5 km, charges apply via Dunzo or Porter.</p><p>Orders are confirmed on WhatsApp.</p></div>
-  <div><h4>Contact us</h4><p id="fAddr" class="hidden"></p><p>Call or WhatsApp: <a href="tel:+919036269934" style="color:#fff">+91 90362 69934</a></p><p>Order and ask questions on WhatsApp.</p></div>
+  <div><h4>Contact us</h4><p id="fAddr" class="hidden"></p><p>Call or WhatsApp: <a href="tel:+919964691509" style="color:#fff">+91 99646 91509</a></p><p>Order and ask questions on WhatsApp.</p></div>
 </div></footer>
 </div>
 
@@ -304,11 +304,11 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
 const OWNER_PIN='1708';
-let S={name:'SDC Spices',wa:'919036269934',promo:'Free delivery within 5 km · 100% Home Made · No preservatives',addr:'',stock:{},orders:[]};
+let S={name:'SDC Spices',wa:'919964691509',promo:'Free delivery within 5 km · 100% Home Made · No preservatives',addr:'',stock:{},orders:[]};
 let cart={},sel={},cat='all',owner=false,atab='orders';
 try{const r=localStorage.getItem('shopdata');if(r){S=Object.assign(S,JSON.parse(r))}}catch(e){}
 delete S.pin;
-if(!S.wa)S.wa='919036269934';
+if(!S.wa)S.wa='919964691509';
 if(S.promo==='Free delivery within 5 km · 100% homemade · No preservatives')S.promo='Free delivery within 5 km · 100% Home Made · No preservatives';
 const save=()=>{try{localStorage.setItem('shopdata',JSON.stringify(S))}catch(e){}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add('hidden'),2400)};
@@ -458,7 +458,7 @@ $('#pinCancel').onclick=()=>$('#pinDlg').close();
 $('#exitOwner').onclick=()=>{setOwner(false);renderStore()};
 $('#anav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;atab=b.dataset.t;renderAdmin()});
 $('#adminBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='saveSet'){S.name=$('#sName').value.trim()||'SDC Spices';S.promo=$('#sPromo').value.trim();S.addr=$('#sAddr').value.trim();S.wa=$('#sWa').value.replace(/\D/g,'')||'919036269934';save();applyName();toast('Settings saved');return}
+  if(b.id==='saveSet'){S.name=$('#sName').value.trim()||'SDC Spices';S.promo=$('#sPromo').value.trim();S.addr=$('#sAddr').value.trim();S.wa=$('#sWa').value.replace(/\D/g,'')||'919964691509';save();applyName();toast('Settings saved');return}
   const o=S.orders.find(x=>x.id==b.dataset.id);if(!o)return;
   if(b.dataset.a==='status'){o.status=o.status==='New'?'Packed':o.status==='Packed'?'Delivered':'New'}
   if(b.dataset.a==='paid')o.paid=!o.paid;
