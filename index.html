@@ -185,6 +185,7 @@ textarea.inv{height:240px;font-family:ui-monospace,Menlo,monospace;font-size:.85
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .ctl select{width:auto}
 .story{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.story-logo{display:block;width:180px;height:180px;max-width:100%;margin:auto;border:3px solid var(--gold);border-radius:14px;background:#000;object-fit:contain}
 @media (max-width:700px){.story{grid-template-columns:1fr}}
 .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
 .idea{border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -348,7 +349,7 @@ function renderHome(){
   <section class="wrap blk"><h2 class="h2">Shop by category</h2><div class="cats">${cats}</div></section>
   ${rows}
   <section class="wrap blk"><div class="rh"><h2 class="h2">Made on request</h2><button class="vall" data-col="all" data-av="req">View all</button></div><div class="hrow">${P.filter(x=>x.req).map(pcard).join('')}</div></section>
-  <section class="wrap blk" id="story"><div class="story"><span class="cimg" style="width:180px;height:180px">${art(P[0])}</span><div><h2 class="h2">Our story</h2><p>We are a small, family-run home business making traditional masalas and chutney powders with care. Every pack is clean, fresh and free of preservatives.</p><p>Your support means a lot to us. Thank you for choosing Home Made!</p></div></div></section>
+  <section class="wrap blk" id="story"><div class="story"><img class="story-logo" src="logo.jpeg" alt="SDC Spices logo" loading="lazy"><div><h2 class="h2">Our story</h2><p>We are a small, family-run home business making traditional masalas and chutney powders with care. Every pack is clean, fresh and free of preservatives.</p><p>Your support means a lot to us. Thank you for choosing Home Made!</p></div></div></section>
   <section class="wrap blk" id="ideas"><h2 class="h2">Serving ideas</h2><div class="ideas"><div class="idea"><h3>Chutney powder</h3><p>Serve with idli or dosa, mixed with a little oil or ghee.</p></div><div class="idea"><h3>Vangibath and Pulav powder</h3><p>Stir into hot rice with sautéed vegetables for a quick, tasty meal.</p></div><div class="idea"><h3>Rasam and Sambar powder</h3><p>Add to simmering tamarind, tomato and dal for the traditional flavour.</p></div></div></section>
   <section class="how"><div class="wrap"><h2>How to order</h2><ol class="steps"><li>Choose your items and sizes, then add them to your cart.</li><li>Enter your name and address, then send the order on WhatsApp.</li><li>We confirm your order and deliver it. Above 5 km, delivery charges apply via Dunzo or Porter.</li></ol></div></section>`;
 }
