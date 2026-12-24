@@ -29,8 +29,11 @@ h1,h2,h3{font-family:'Baloo Tamma 2','Noto Sans Kannada',system-ui,sans-serif;ma
 .search input{width:100%;border:0;border-radius:99px;padding:9px 16px;font:inherit;background:#fff;color:#2b1a14}
 .sr{position:absolute;left:-9999px}
 .tbtn{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:7px 14px;font:inherit;cursor:pointer}
-.cartbtn{background:var(--gold);color:#2b1a14;border:0;font-weight:700}
-.cartbtn span{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:99px;background:#2b1a14;color:#fff;text-align:center;font-size:.85rem;margin-left:4px}
+.cartbtn{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#2b1a14;border:0;font-weight:700}
+.cartbtn svg{width:20px;height:20px;flex:none}
+.cartbtn span{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:99px;background:#2b1a14;color:#fff;text-align:center;font-size:.85rem}
+.owner-link{margin-top:20px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25);text-align:center}
+.owner-link .lnk{display:inline-block;background:var(--gold);color:#2b1a14;border:0;border-radius:99px;padding:7px 18px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 @media (min-width:800px){.search{order:0}}
 .hero{background:linear-gradient(120deg,var(--maroon),#a02a1a);color:#fff;border-bottom:4px solid var(--gold)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-top:28px;padding-bottom:28px}
@@ -162,14 +165,13 @@ textarea.inv{height:240px;font-family:ui-monospace,Menlo,monospace;font-size:.85
 .ct{background:none;border:0;cursor:pointer;color:var(--ink);font:inherit;text-align:center}
 .cimg{display:block;width:140px;height:140px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);position:relative;background:var(--surface)}
 .cimg .art{width:auto;height:100%;max-width:none;position:absolute;left:50%;transform:translateX(-50%)}
-.hrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none;-ms-overflow-style:none}
-.hrow::-webkit-scrollbar{display:none}
-.hrow .pc{flex:0 0 220px;scroll-snap-align:start}
+.hrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.hrow .pc{min-width:0}
 .pc{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;position:relative}
 .pimg{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
 .pc .pb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
 .pc h3{font-size:1.02rem}
-.plink{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.plink{display:block;max-width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}
 .pr{font-weight:700}
 .pc .add{margin-top:auto}
 .bdg{position:absolute;top:8px;left:8px;background:var(--gold);color:#2b1a14;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;z-index:2}
@@ -216,8 +218,7 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
       <a href="#" data-sec="contact">Contact us</a>
     </nav>
     <div class="search"><label class="sr" for="q">Search products</label><input id="q" type="search" placeholder="Search chutney powder, rasam, Sambar…"></div>
-    <button class="tbtn" id="ownerBtn">Owner</button>
-    <button class="tbtn cartbtn" id="cartBtn" aria-label="Open cart">Cart<span id="cartN">0</span></button>
+    <button class="tbtn cartbtn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h2l2.2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>Cart<span id="cartN">0</span></button>
   </div>
 </header>
 <div id="page"></div>
@@ -231,7 +232,7 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
     <button class="lnk" data-col="all" data-av="req">Made on request</button></div>
   <div><h4>Delivery</h4><p>Free delivery within 5 km.</p><p>Above 5 km, charges apply via Dunzo or Porter.</p><p>Orders are confirmed on WhatsApp.</p></div>
   <div><h4>Contact us</h4><p id="fAddr" class="hidden"></p><p>Call or WhatsApp: <a href="tel:+919964691509" style="color:#fff">+91 99646 91509</a></p><p>Order and ask questions on WhatsApp.</p></div>
-</div></footer>
+</div><div class="wrap owner-link"><button class="lnk" id="ownerBtn">Owner</button></div></footer>
 </div>
 
 <div id="admin" class="hidden">
@@ -297,9 +298,9 @@ const P=[
  {id:'g7',cat:'rice',kn:'ಪುಳಿಯೋಗರೆ ಒಣ ಪುಡಿ',en:'Puliyogare Pudi',p:[null,170,340,620],img:'poliyogare-powder.jpeg'},
  {id:'r1',cat:'rice',kn:'ಬಿಸಿಬೇಳೆಬಾತ್ ಪುಡಿ',en:'Bisibelebath Powder',p:[95,190,380,720],req:1,img:'bisibele.jpeg'},
  {id:'r2',cat:'rice',kn:'ಪಲಾವ್ ಪುಡಿ',en:'Fragrant Pulav Powder',p:[110,220,440,820],req:1,img:'pulav.jpeg'},
- {id:'r3',cat:'chut',kn:'ಅಗಸೆಬೀಜದ ಚಟ್ನಿಪುಡಿ',en:'Agasebeeja Chutneypudi',p:[65,160,320,600],req:1,img:'flaxseed.jpeg'},
- {id:'r4',cat:'chut',kn:'ಹುರುಳಿ ಚಟ್ನಿಪುಡಿ',en:'Huruli Chutneypudi',p:[65,160,320,600],req:1,img:'hurali.jpeg'},
- {id:'r5',cat:'chut',kn:'ಹುಚ್ಚೆಳ್ಳು ಚಟ್ನಿಪುಡಿ',en:'Hucchellu Chutneypudi',p:[65,160,320,600],req:1,img:'niger.jpeg'}
+ {id:'r3',cat:'chut',kn:'ಅಗಸೆಬೀಜದ ಚಟ್ನಿಪುಡಿ',en:'Flax Seed Chutneypudi',p:[65,160,320,600],req:1,img:'flaxseed.jpeg'},
+ {id:'r4',cat:'chut',kn:'ಹುರುಳಿ ಚಟ್ನಿಪುಡಿ',en:'Horse Gram Chutneypudi',p:[65,160,320,600],req:1,img:'hurali.jpeg'},
+ {id:'r5',cat:'chut',kn:'ಹುಚ್ಚೆಳ್ಳು ಚಟ್ನಿಪುಡಿ',en:'Niger Seed Chutneypudi',p:[65,160,320,600],req:1,img:'niger.jpeg'}
 ];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
