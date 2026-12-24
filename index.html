@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SDC Spices – Home Made masalas and chutney powders</title>
+<title>SDC Spices – Home Made masala and chutney powders</title>
 <meta name="claude:search" content="An online store for a small home business selling homemade Karnataka masalas and chutney powders. Shoppers browse products with sizes and prices, add to cart and send the order on WhatsApp. The owner has a private dashboard for orders, customers, stock and invoices. Similar to a simple Shopify or WhatsApp catalog shop.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +57,7 @@ h1,h2,h3{font-family:'Baloo Tamma 2','Noto Sans Kannada',system-ui,sans-serif;ma
 .card .body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:1.1rem}
 .kn{color:var(--muted);font-size:.9rem;margin:0}
-.art{display:block;width:100%;height:auto}
+.art{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .price{font-family:'Baloo Tamma 2',sans-serif;font-size:1.4rem;color:var(--maroon)}
 :root[data-theme="dark"] .price{color:var(--gold)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:var(--gold)}}
@@ -141,6 +141,7 @@ textarea.inv{height:240px;font-family:ui-monospace,Menlo,monospace;font-size:.85
 .tiles .t:nth-child(1){left:0;top:0}
 .tiles .t:nth-child(2){right:0;top:34px}
 .tiles .t:nth-child(3){left:16%;top:92px}
+.tiles .t .art{width:100%;height:100%;object-fit:cover}
 .arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:99px;border:0;background:rgba(255,255,255,.92);color:#2b1a14;font-size:1.4rem;cursor:pointer}
 .arr.prev{left:8px}.arr.next{right:8px}
 .dots{display:flex;gap:8px;justify-content:center;padding-bottom:12px}
@@ -280,18 +281,18 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
 const SIZES=['100g','250g','500g','1kg'];
 const CATS=[['all','All'],['chut','Chutney powders'],['rice','Rice mixes'],['rs','Rasam and sambar']];
 const P=[
- {id:'g1',cat:'chut',kn:'ಶೇಂಗಾ ಚಟ್ನಿಪುಡಿ',en:'Groundnut Chutneypudi',p:[60,150,300,550]},
- {id:'g2',cat:'chut',kn:'ಕಡಲೆಬೇಳೆ ಚಟ್ನಿಪುಡಿ',en:'Channa Dal Chutneypudi',p:[60,150,300,550]},
- {id:'g3',cat:'rice',kn:'ವಾಂಗಿಬಾತ್ ಪುಡಿ',en:'Vangibath Powder',p:[60,160,320,600]},
- {id:'g4',cat:'rs',kn:'ರಸಂ ಪುಡಿ',en:'Traditional Rasam Powder',p:[65,160,320,600]},
- {id:'g5',cat:'rs',kn:'ಸಾಂಬಾರ್ ಪುಡಿ',en:'Traditional Sambar Powder',p:[65,160,320,600]},
- {id:'g6',cat:'rice',kn:'ಪುಳಿಯೋಗರೆ ಗೊಜ್ಜು',en:'Puliyogare Gojju',p:[null,170,340,620]},
- {id:'g7',cat:'rice',kn:'ಪುಳಿಯೋಗರೆ ಒಣ ಪುಡಿ',en:'Puliyogare Pudi',p:[null,170,340,620]},
- {id:'r1',cat:'rice',kn:'ಬಿಸಿಬೇಳೆಬಾತ್ ಪುಡಿ',en:'Bisibelebath Powder',p:[95,190,380,720],req:1},
- {id:'r2',cat:'rice',kn:'ಪಲಾವ್ ಪುಡಿ',en:'Fragrant Pulav Powder',p:[110,220,440,820],req:1},
- {id:'r3',cat:'chut',kn:'ಅಗಸೆಬೀಜದ ಚಟ್ನಿಪುಡಿ',en:'Agasebeeja Chutneypudi',p:[65,160,320,600],req:1},
- {id:'r4',cat:'chut',kn:'ಹುರುಳಿ ಚಟ್ನಿಪುಡಿ',en:'Huruli Chutneypudi',p:[65,160,320,600],req:1},
- {id:'r5',cat:'chut',kn:'ಹುಚ್ಚೆಳ್ಳು ಚಟ್ನಿಪುಡಿ',en:'Hucchellu Chutneypudi',p:[65,160,320,600],req:1}
+ {id:'g1',cat:'chut',kn:'ಶೇಂಗಾ ಚಟ್ನಿಪುಡಿ',en:'Groundnut Chutneypudi',p:[60,150,300,550],img:'peanut.jpeg'},
+ {id:'g2',cat:'chut',kn:'ಕಡಲೆಬೇಳೆ ಚಟ್ನಿಪುಡಿ',en:'Channa Dal Chutneypudi',p:[60,150,300,550],img:'chanadal.jpeg'},
+ {id:'g3',cat:'rice',kn:'ವಾಂಗಿಬಾತ್ ಪುಡಿ',en:'Vangibath Powder',p:[60,160,320,600],img:'vangibath.jpeg'},
+ {id:'g4',cat:'rs',kn:'ರಸಂ ಪುಡಿ',en:'Traditional Rasam Powder',p:[65,160,320,600],img:'rasam.jpeg'},
+ {id:'g5',cat:'rs',kn:'ಸಾಂಬಾರ್ ಪುಡಿ',en:'Traditional Sambar Powder',p:[65,160,320,600],img:'sambar.jpeg'},
+ {id:'g6',cat:'rice',kn:'ಪುಳಿಯೋಗರೆ ಗೊಜ್ಜು',en:'Puliyogare Gojju',p:[null,170,340,620],img:'poliyogare.jpeg'},
+ {id:'g7',cat:'rice',kn:'ಪುಳಿಯೋಗರೆ ಒಣ ಪುಡಿ',en:'Puliyogare Pudi',p:[null,170,340,620],img:'poliyogare.jpeg'},
+ {id:'r1',cat:'rice',kn:'ಬಿಸಿಬೇಳೆಬಾತ್ ಪುಡಿ',en:'Bisibelebath Powder',p:[95,190,380,720],req:1,img:'bisibele.jpeg'},
+ {id:'r2',cat:'rice',kn:'ಪಲಾವ್ ಪುಡಿ',en:'Fragrant Pulav Powder',p:[110,220,440,820],req:1,img:'pulav.jpeg'},
+ {id:'r3',cat:'chut',kn:'ಅಗಸೆಬೀಜದ ಚಟ್ನಿಪುಡಿ',en:'Agasebeeja Chutneypudi',p:[65,160,320,600],req:1,img:'flaxseed.jpeg'},
+ {id:'r4',cat:'chut',kn:'ಹುರುಳಿ ಚಟ್ನಿಪುಡಿ',en:'Huruli Chutneypudi',p:[65,160,320,600],req:1,img:'hurali.jpeg'},
+ {id:'r5',cat:'chut',kn:'ಹುಚ್ಚೆಳ್ಳು ಚಟ್ನಿಪುಡಿ',en:'Hucchellu Chutneypudi',p:[65,160,320,600],req:1,img:'niger.jpeg'}
 ];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -308,26 +309,7 @@ const firstSize=x=>x.p.findIndex(v=>v!=null);
 const selOf=x=>sel[x.id]==null?firstSize(x):sel[x.id];
 
 function art(x){
-  const [pc,m,mc]={g1:['#c98a4b','nut','#d9b27c'],g2:['#e3b53c','dal','#f0c94a'],g3:['#9a5230','brinjal','#5b2a86'],g4:['#b8442a','tomato','#d62d20'],g5:['#c2571f','chili','#c4161c'],g6:['#6b3a1e','tamarind','#8a5a35'],g7:['#a65a2a','tamarind','#7b4a28'],r1:['#b5481f','stick','#8b5a2b'],r2:['#b98b3e','star','#6b3d1c'],r3:['#8a6a3d','seed','#7a4e1e'],r4:['#7a5a3a','bean','#8b5e3c'],r5:['#4a4638','seed','#1d1d1d']}[x.id];
-  let h=0;for(const ch of x.id)h=h*31+ch.charCodeAt(0);
-  const rnd=i=>{const v=Math.sin(h+i*12.9898)*43758.5453;return v-Math.floor(v)};
-  let dots='';for(let i=0;i<34;i++){dots+=`<circle cx="${(100+rnd(i)*100).toFixed(1)}" cy="${(52+rnd(i+50)*50).toFixed(1)}" r="${(1+rnd(i+90)*1.6).toFixed(1)}" fill="${rnd(i+7)>.5?'#fff':'#000'}" fill-opacity=".2"/>`}
-  const one=(a,b,r)=>{const g=t=>`<g transform="translate(${a} ${b}) rotate(${r})" fill="${mc}">${t}</g>`;
-    switch(m){
-    case 'nut':return g('<circle cx="-4" r="6" stroke="#8a5a2b"/><circle cx="4" r="6" stroke="#8a5a2b"/>');
-    case 'dal':return g('<circle r="5"/><circle cx="2" cy="-2" r="1.6" fill="#fff" fill-opacity=".5"/>');
-    case 'brinjal':return g('<ellipse rx="9" ry="14"/><path d="M-5 -12 Q0 -21 5 -12Z" fill="#2f6b3a"/>');
-    case 'tomato':return g('<circle r="11"/><ellipse cy="-10" rx="6" ry="2.5" fill="#2f6b3a"/>');
-    case 'chili':return g('<path d="M-10 6 Q0 -10 14 0 Q4 8 -10 6Z"/><circle cx="14" r="2" fill="#2f6b3a"/>');
-    case 'tamarind':return g(`<path d="M-13 3 Q0 -9 13 3" fill="none" stroke="${mc}" stroke-width="8" stroke-linecap="round"/>`);
-    case 'stick':return g('<rect x="-14" y="-3" width="28" height="6" rx="3"/><rect x="-12" y="-1" width="24" height="1.4" fill="#fff" fill-opacity=".25"/>');
-    case 'star':return g(Array.from({length:8},(_,i)=>`<ellipse cy="-6" rx="3" ry="7" transform="rotate(${i*45})"/>`).join('')+'<circle r="3" fill="#e9c98a"/>');
-    case 'bean':return g('<ellipse rx="7" ry="4.5"/><ellipse cx="9" cy="8" rx="7" ry="4.5" transform="rotate(30)"/>');
-    default:return g('<ellipse rx="3" ry="5"/><ellipse cx="9" cy="5" rx="3" ry="5" transform="rotate(30)"/><ellipse cx="-8" cy="6" rx="3" ry="5" transform="rotate(-30)"/>');
-    }};
-  const pts=[[46,110,-20],[74,130,15],[36,84,40],[254,112,25],[226,130,-10],[264,86,-35]];
-  const leaf=(a,b,r)=>`<path transform="translate(${a} ${b}) rotate(${r})" d="M0 0 Q9 -12 24 -5 Q12 8 0 0Z" fill="#2f6b3a"/>`;
-  return `<svg class="art" viewBox="0 0 300 150" role="img" aria-label="${esc(x.en)} illustration"><defs><clipPath id="c${x.id}"><path d="M92 104 Q150 34 208 104Z"/></clipPath><linearGradient id="b${x.id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6d56a"/><stop offset="1" stop-color="#b9801a"/></linearGradient></defs><rect width="300" height="150" rx="10" fill="#fff8e6"/><rect width="300" height="150" rx="10" fill="${pc}" fill-opacity=".14"/>${leaf(8,24,-20)}${leaf(262,20,200)}${leaf(14,50,10)}${pts.map(p=>one(...p)).join('')}<ellipse cx="150" cy="100" rx="72" ry="9" fill="#8a5a0f"/><path d="M92 104 Q150 34 208 104Z" fill="${pc}"/><g clip-path="url(#c${x.id})">${dots}<ellipse cx="132" cy="76" rx="18" ry="7" fill="#fff" fill-opacity=".14" transform="rotate(-25 132 76)"/></g><path d="M78 100 Q150 160 222 100Z" fill="url(#b${x.id})"/><path d="M78 100 Q150 112 222 100" fill="none" stroke="#fbe28a" stroke-width="2"/></svg>`;
+  return `<img class="art" src="${esc(x.img)}" alt="${esc(x.en)}" loading="lazy">`;
 }
 
 const CL={chut:'Chutney powders',rice:'Rice mixes',rs:'Rasam and sambar'};
