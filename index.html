@@ -33,7 +33,9 @@ h1,h2,h3{font-family:'Baloo Tamma 2','Noto Sans Kannada',system-ui,sans-serif;ma
 .cartbtn svg{width:20px;height:20px;flex:none}
 .cartbtn span{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:99px;background:#2b1a14;color:#fff;text-align:center;font-size:.85rem}
 .owner-link{margin-top:20px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25);text-align:center}
-.owner-link .lnk{display:inline-block;background:var(--gold);color:#2b1a14;border:0;border-radius:99px;padding:7px 18px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.owner-link .lnk{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.4);cursor:pointer;transition:background .15s,color .15s}
+.owner-link .lnk svg{width:17px;height:17px}
+.owner-link .lnk:hover,.owner-link .lnk:focus-visible{background:rgba(255,255,255,.1);color:var(--gold)}
 @media (min-width:800px){.search{order:0}}
 .hero{background:linear-gradient(120deg,var(--maroon),#a02a1a);color:#fff;border-bottom:4px solid var(--gold)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-top:28px;padding-bottom:28px}
@@ -232,7 +234,7 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
     <button class="lnk" data-col="all" data-av="req">Made on request</button></div>
   <div><h4>Delivery</h4><p>Free delivery within 5 km.</p><p>Above 5 km, charges apply via Dunzo or Porter.</p><p>Orders are confirmed on WhatsApp.</p></div>
   <div><h4>Contact us</h4><p id="fAddr" class="hidden"></p><p>Call or WhatsApp: <a href="tel:+919964691509" style="color:#fff">+91 99646 91509</a></p><p>Order and ask questions on WhatsApp.</p></div>
-</div><div class="wrap owner-link"><button class="lnk" id="ownerBtn">Owner</button></div></footer>
+</div><div class="wrap owner-link"><button class="lnk" id="ownerBtn" aria-label="Owner sign in" title="Owner sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1"/><path d="M12 16v2"/></svg></button></div></footer>
 </div>
 
 <div id="admin" class="hidden">
