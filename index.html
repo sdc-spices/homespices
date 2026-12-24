@@ -206,7 +206,7 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
           <button data-col="all" data-av="all">All products</button>
           <button data-col="chut" data-av="all">Chutney powders</button>
           <button data-col="rice" data-av="all">Rice mixes</button>
-          <button data-col="rs" data-av="all">Rasam and sambar</button>
+          <button data-col="rs" data-av="all">Rasam and Sambar</button>
           <button data-col="all" data-av="avail">Currently available</button>
           <button data-col="all" data-av="req">Made on request</button>
         </div></div>
@@ -214,7 +214,7 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
       <a href="#" data-sec="ideas">Serving ideas</a>
       <a href="#" data-sec="contact">Contact us</a>
     </nav>
-    <div class="search"><label class="sr" for="q">Search products</label><input id="q" type="search" placeholder="Search chutney powder, rasam, sambar…"></div>
+    <div class="search"><label class="sr" for="q">Search products</label><input id="q" type="search" placeholder="Search chutney powder, rasam, Sambar…"></div>
     <button class="tbtn" id="ownerBtn">Owner</button>
     <button class="tbtn cartbtn" id="cartBtn" aria-label="Open cart">Cart<span id="cartN">0</span></button>
   </div>
@@ -226,7 +226,7 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
     <button class="lnk" data-col="all" data-av="all">All products</button>
     <button class="lnk" data-col="chut" data-av="all">Chutney powders</button>
     <button class="lnk" data-col="rice" data-av="all">Rice mixes</button>
-    <button class="lnk" data-col="rs" data-av="all">Rasam and sambar</button>
+    <button class="lnk" data-col="rs" data-av="all">Rasam and Sambar</button>
     <button class="lnk" data-col="all" data-av="req">Made on request</button></div>
   <div><h4>Delivery</h4><p>Free delivery within 5 km.</p><p>Above 5 km, charges apply via Dunzo or Porter.</p><p>Orders are confirmed on WhatsApp.</p></div>
   <div><h4>Contact us</h4><p id="fAddr" class="hidden"></p><p>Call or WhatsApp: <a href="tel:+919036269934" style="color:#fff">+91 90362 69934</a></p><p>Order and ask questions on WhatsApp.</p></div>
@@ -285,7 +285,7 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
 
 <script>
 const SIZES=['100g','250g','500g','1kg'];
-const CATS=[['all','All'],['chut','Chutney powders'],['rice','Rice mixes'],['rs','Rasam and sambar']];
+const CATS=[['all','All'],['chut','Chutney powders'],['rice','Rice mixes'],['rs','Rasam and Sambar']];
 const P=[
  {id:'g1',cat:'chut',kn:'ಶೇಂಗಾ ಚಟ್ನಿಪುಡಿ',en:'Groundnut Chutneypudi',p:[60,150,300,550],img:'peanut.jpeg'},
  {id:'g2',cat:'chut',kn:'ಕಡಲೆಬೇಳೆ ಚಟ್ನಿಪುಡಿ',en:'Channa Dal Chutneypudi',p:[60,150,300,550],img:'chanadal.jpeg'},
@@ -293,7 +293,7 @@ const P=[
  {id:'g4',cat:'rs',kn:'ರಸಂ ಪುಡಿ',en:'Traditional Rasam Powder',p:[65,160,320,600],img:'rasam.jpeg'},
  {id:'g5',cat:'rs',kn:'ಸಾಂಬಾರ್ ಪುಡಿ',en:'Traditional Sambar Powder',p:[65,160,320,600],img:'sambar.jpeg'},
  {id:'g6',cat:'rice',kn:'ಪುಳಿಯೋಗರೆ ಗೊಜ್ಜು',en:'Puliyogare Gojju',p:[null,170,340,620],img:'poliyogare.jpeg'},
- {id:'g7',cat:'rice',kn:'ಪುಳಿಯೋಗರೆ ಒಣ ಪುಡಿ',en:'Puliyogare Pudi',p:[null,170,340,620],img:'poliyogare.jpeg'},
+ {id:'g7',cat:'rice',kn:'ಪುಳಿಯೋಗರೆ ಒಣ ಪುಡಿ',en:'Puliyogare Pudi',p:[null,170,340,620],img:'poliyogare-powder.jpeg'},
  {id:'r1',cat:'rice',kn:'ಬಿಸಿಬೇಳೆಬಾತ್ ಪುಡಿ',en:'Bisibelebath Powder',p:[95,190,380,720],req:1,img:'bisibele.jpeg'},
  {id:'r2',cat:'rice',kn:'ಪಲಾವ್ ಪುಡಿ',en:'Fragrant Pulav Powder',p:[110,220,440,820],req:1,img:'pulav.jpeg'},
  {id:'r3',cat:'chut',kn:'ಅಗಸೆಬೀಜದ ಚಟ್ನಿಪುಡಿ',en:'Agasebeeja Chutneypudi',p:[65,160,320,600],req:1,img:'flaxseed.jpeg'},
@@ -318,7 +318,7 @@ function art(x){
   return `<img class="art" src="${esc(x.img)}" alt="${esc(x.en)}" loading="lazy">`;
 }
 
-const CL={chut:'Chutney powders',rice:'Rice mixes',rs:'Rasam and sambar'};
+const CL={chut:'Chutney powders',rice:'Rice mixes',rs:'Rasam and Sambar'};
 let route={v:'home',cat:'all',av:'all',sort:'feat'},hs=0,pd={x:null,i:0,q:1};
 const fromPrice=x=>Math.min(...x.p.filter(v=>v!=null));
 function pcard(x){
@@ -328,7 +328,7 @@ function pcard(x){
 }
 const HERO=[
  {t:'Home Made masalas and chutney powders',p:'Small-batch, family-run and made without preservatives. Please support us!',b:'Shop all products',go:['all','all'],ids:['g1','g4','g6']},
- {t:'Currently available',p:'Chutney powders, rasam, sambar and rice mixes, ready to order now.',b:'Shop available items',go:['all','avail'],ids:['g2','g3','g5']},
+ {t:'Currently available',p:'Chutney powders, rasam, Sambar and rice mixes, ready to order now.',b:'Shop available items',go:['all','avail'],ids:['g2','g3','g5']},
  {t:'Made on request',p:'Bisibelebath, pulav and special chutney powders, made when you ask.',b:'See made-on-request items',go:['all','req'],ids:['r1','r2','r4']}];
 function heroHtml(){
   const h=HERO[hs];
@@ -336,7 +336,7 @@ function heroHtml(){
 }
 function renderHome(){
   const rows=Object.entries(CL).map(([k,l])=>`<section class="wrap blk"><div class="rh"><h2 class="h2">${l}</h2><button class="vall" data-col="${k}" data-av="all">View all</button></div><div class="hrow">${P.filter(x=>x.cat===k).map(pcard).join('')}</div></section>`).join('');
-  const cats=[['chut','all','Chutney powders','g1'],['rice','all','Rice mixes','g3'],['rs','all','Rasam and sambar','g4'],['all','req','Made on request','r1']].map(([c,a,l,id])=>`<button class="ct" data-col="${c}" data-av="${a}"><span class="cimg">${art(P.find(x=>x.id===id))}</span><b>${l}</b></button>`).join('');
+  const cats=[['chut','all','Chutney powders','g1'],['rice','all','Rice mixes','g3'],['rs','all','Rasam and Sambar','g4'],['all','req','Made on request','r1']].map(([c,a,l,id])=>`<button class="ct" data-col="${c}" data-av="${a}"><span class="cimg">${art(P.find(x=>x.id===id))}</span><b>${l}</b></button>`).join('');
   return `<section class="bn" id="hero" aria-roledescription="carousel" aria-label="Featured">${heroHtml()}</section>
   <div class="trust"><div class="wrap"><div>100% pure and fresh</div><div>No preservatives</div><div>Clean and hygienic</div><div>Free delivery within 5 km</div></div></div>
   <section class="wrap blk"><h2 class="h2">Shop by category</h2><div class="cats">${cats}</div></section>
