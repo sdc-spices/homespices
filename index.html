@@ -268,6 +268,12 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
   </div>
 </dialog>
 
+<dialog id="cartSentDlg" aria-label="Confirm WhatsApp order">
+  <h2>Did you send the order?</h2>
+  <p>After sending your order on WhatsApp, clear the cart here.</p>
+  <div class="row"><button class="btn" id="confirmCartSent">Yes, clear cart</button><button class="btn alt" id="keepCart">Keep cart</button></div>
+</dialog>
+
 <dialog id="pd" aria-label="Product options"><div id="pdBody"></div></dialog>
 
 <dialog id="pinDlg">
@@ -286,6 +292,7 @@ dialog#pd{padding:0;overflow:hidden;max-width:460px}
     <button class="btn alt" id="closeInv">Close</button>
   </div>
 </dialog>
+<iframe name="sheetSubmitFrame" title="Order sheet submission" aria-hidden="true" tabindex="-1" hidden></iframe>
 <div id="toast" class="hidden" role="status"></div>
 
 <script>
@@ -294,7 +301,7 @@ const CATS=[['all','All'],['chut','Chutney powders'],['rice','Rice mixes'],['rs'
 const P=[
  {id:'g1',cat:'chut',kn:'ಶೇಂಗಾ ಚಟ್ನಿಪುಡಿ',en:'Groundnut Chutneypudi',p:[60,150,300,550],img:'peanut.jpeg'},
  {id:'g2',cat:'chut',kn:'ಕಡಲೆಬೇಳೆ ಚಟ್ನಿಪುಡಿ',en:'Channa Dal Chutneypudi',p:[60,150,300,550],img:'chanadal.jpeg'},
- {id:'g3',cat:'rice',kn:'ವಾಂಗಿಬಾತ್ ಪುಡಿ',en:'Vangibath Powder',p:[60,160,320,600],img:'vangibath.jpeg'},
+ {id:'g3',cat:'rice',kn:'ವಾಂಗಿಬಾತ್ ಪುಡಿ',en:'Vangibath Powder',p:[65,175,345,650],img:'vangibath.jpeg'},
  {id:'g4',cat:'rs',kn:'ರಸಂ ಪುಡಿ',en:'Traditional Rasam Powder',p:[65,160,320,600],img:'rasam.jpeg'},
  {id:'g5',cat:'rs',kn:'ಸಾಂಬಾರ್ ಪುಡಿ',en:'Traditional Sambar Powder',p:[65,160,320,600],img:'sambar.jpeg'},
  {id:'g6',cat:'rice',kn:'ಪುಳಿಯೋಗರೆ ಗೊಜ್ಜು',en:'Puliyogare Gojju',p:[null,170,340,620],img:'poliyogare.jpeg'},
@@ -309,8 +316,10 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
 const OWNER_PIN='1708';
+// Paste the deployed Apps Script Web App URL here to enable sheet logging.
+const SHEETS_WEB_APP_URL='';
 let S={name:'SDC Spices',wa:'919964691509',promo:'Free delivery within 5 km · 100% Home Made · No preservatives',addr:'',stock:{},orders:[]};
-let cart={},sel={},cat='all',owner=false,atab='orders';
+let cart={},sel={},cat='all',owner=false,atab='orders',waOrderPending=false,waOrderReturned=false;
 try{const r=localStorage.getItem('shopdata');if(r){S=Object.assign(S,JSON.parse(r))}}catch(e){}
 delete S.pin;
 if(!S.wa)S.wa='919964691509';
@@ -390,6 +399,15 @@ function orderText(o){
 }
 function buildOrder(){return{id:Date.now(),date:new Date().toLocaleDateString('en-IN'),name:$('#cName').value.trim(),phone:$('#cPhone').value.trim(),addr:$('#cAddr').value.trim(),items:cartItems().map(l=>({pid:l.pid,name:l.name,size:l.size,qty:l.qty,price:l.price})),total:cartTotal(),status:'New',paid:false}}
 function openWa(num,text){const d=(num||'').replace(/\D/g,'');const a=document.createElement('a');a.href=(d?`https://wa.me/${d}`:'https://wa.me/')+'?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function submitOrderToSheet(order){
+  if(!SHEETS_WEB_APP_URL)return false;
+  const form=document.createElement('form');
+  form.method='POST';form.action=SHEETS_WEB_APP_URL;form.target='sheetSubmitFrame';
+  const input=document.createElement('input');
+  input.type='hidden';input.name='payload';input.value=JSON.stringify(order);
+  form.appendChild(input);document.body.appendChild(form);form.submit();form.remove();
+  return true;
+}
 function guard(needAddr){
   if(!cartItems().length){toast('Add at least one item first');return false}
   if(!$('#cName').value.trim()){toast('Please enter your name');$('#cName').focus();return false}
@@ -397,6 +415,17 @@ function guard(needAddr){
   return true;
 }
 function clearCart(){cart={};renderCartBtn();renderCartLines()}
+function promptCartSent(){
+  if(!waOrderPending||!waOrderReturned)return;
+  waOrderPending=false;waOrderReturned=false;
+  $('#cartSentDlg').showModal();
+}
+window.addEventListener('blur',()=>{if(waOrderPending)waOrderReturned=true});
+window.addEventListener('focus',promptCartSent);
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'&&waOrderPending)waOrderReturned=true;
+  else if(document.visibilityState==='visible')promptCartSent();
+});
 
 /* owner dashboard */
 function renderAdmin(){
@@ -454,7 +483,9 @@ $('#pd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('#cartBtn').onclick=()=>{renderCartLines();$('#cart').showModal()};
 $('#closeCart').onclick=()=>$('#cart').close();
 $('#cartLines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cart[b.dataset.k]=Math.max(0,(cart[b.dataset.k]||0)+Number(b.dataset.d));renderCartLines();renderCartBtn()});
-$('#sendWa').onclick=()=>{if(!guard(true))return;const o=buildOrder();openWa(S.wa,`Hello ${S.name}, I’d like to place an order:\n\n${orderText(o)}`);toast('WhatsApp opened. Press send there to place your order.')};
+$('#sendWa').onclick=()=>{if(!guard(true))return;const o=buildOrder(),sheetSubmitted=submitOrderToSheet(o);waOrderPending=true;waOrderReturned=false;openWa(S.wa,`Hello ${S.name}, I’d like to place an order:\n\n${orderText(o)}`);toast(sheetSubmitted?'WhatsApp opened; sheet submission started. Check the Website Orders tab to confirm.':'Order sheet is not connected yet. WhatsApp opened, but the order was not recorded in Sheets.')};
+$('#confirmCartSent').onclick=()=>{$('#cartSentDlg').close();clearCart();if($('#cart').open)$('#cart').close();toast('Cart cleared')};
+$('#keepCart').onclick=()=>$('#cartSentDlg').close();
 $('#saveOrder').onclick=()=>{if(!guard(false))return;const o=buildOrder();o.items.forEach(l=>{if(S.stock[l.pid]!=null)S.stock[l.pid]=Math.max(0,S.stock[l.pid]-l.qty)});S.orders.unshift(o);save();$('#cart').close();clearCart();['#cName','#cPhone','#cAddr'].forEach(s=>$(s).value='');toast('Order saved')};
 $('#chatBtn').onclick=()=>openWa(S.wa,`Hello ${S.name}, I’d like to know more about your products.`);
 $('#ownerBtn').onclick=()=>{$('#pinIn').value='';$('#pinErr').classList.add('hidden');$('#pinDlg').showModal();$('#pinIn').focus()};
