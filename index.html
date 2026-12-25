@@ -316,8 +316,7 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
 const OWNER_PIN='1708';
-// Paste the deployed Apps Script Web App URL here to enable sheet logging.
-const SHEETS_WEB_APP_URL='';
+const SHEETS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbxbD38q8Y9aWn2Gj-QGSl3SlnEoTMtgZdPX9cf7iX-YwoxS9SQo9UQvP4B72QJG23U30A/exec';
 let S={name:'SDC Spices',wa:'919964691509',promo:'Free delivery within 5 km · 100% Home Made · No preservatives',addr:'',stock:{},orders:[]};
 let cart={},sel={},cat='all',owner=false,atab='orders',waOrderPending=false,waOrderReturned=false;
 try{const r=localStorage.getItem('shopdata');if(r){S=Object.assign(S,JSON.parse(r))}}catch(e){}
